@@ -1,31 +1,115 @@
-html {
-  font-size: 14px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
 
-@media (min-width: 768px) {
-  html {
+html {
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    font-family: 'Outfit', sans-serif;
+    background-color: #eef7f5;
+    color: #112c34;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    body > .container {
+        flex: 1;
+    }
+
+/* Navigation */
+.navbar {
+    background-color: #112c34;
+    padding: 15px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    .navbar .navbar-brand {
+        color: #80e3c5;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .navbar .nav-link {
+        color: white;
+    }
+
+        .navbar .nav-link:hover {
+            color: #80e3c5;
+        }
+
+/* Headings */
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+/* Links and buttons */
+a {
+    color: #087c72;
+}
+
+.btn-primary {
+    background-color: #087c72;
+    border-color: #087c72;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: #075e56;
+        border-color: #075e56;
+    }
+
+/* Tables */
+.table {
+    background-color: white;
+}
+
+    .table thead th {
+        background-color: #112c34;
+        color: white;
+        padding: 15px;
+    }
+
+    .table td {
+        padding: 15px;
+    }
+
+/* Forms */
+.form-control, .form-select {
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Homepage */
+.hero {
+    background-color: #112c34;
+    color: white;
+    padding: 50px;
+    border-radius: 20px;
+    margin: 30px 0;
+}
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+.hero-label {
+    color: #80e3c5;
+    font-weight: bold;
+}
+
+.feature-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    height: 100%;
+}
+
+/* Footer */
+.footer {
+    background-color: #112c34;
+    color: white;
+    padding: 20px 0;
 }

@@ -1,9 +1,10 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using BeatBox.Models;
 using BeatBox.Data;
 
+[Authorize]
 public class PlaylistsController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -14,12 +15,14 @@ public class PlaylistsController : Controller
     }
 
     // GET: Playlists
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
         return View(await _context.Playlists.ToListAsync());
     }
 
     // GET: Playlists/Details/5
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)

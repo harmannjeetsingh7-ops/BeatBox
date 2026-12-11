@@ -6,11 +6,14 @@
 
 <h1>My Songs</h1>
 
-<p>
-    <a asp-action="Create" class="btn btn-primary">
-        Add New Song
-    </a>
-</p>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            Add New Song
+        </a>
+    </p>
+}
 
 <table class="table table-striped">
     <thead>
@@ -33,20 +36,21 @@
                 <td>@(item.Playlist?.Name ?? "No Playlist")</td>
 
                 <td>
-                    <a asp-action="Edit"
-                       asp-route-id="@item.SongId">
-                        Edit
-                    </a> |
-
                     <a asp-action="Details"
-                       asp-route-id="@item.SongId">
-                        Details
-                    </a> |
+                       asp-route-id="@item.SongId">Details</a>
 
-                    <a asp-action="Delete"
-                       asp-route-id="@item.SongId">
-                        Delete
-                    </a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span> | </span>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.SongId">Edit</a>
+
+                        <span> | </span>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.SongId">Delete</a>
+                    }
                 </td>
             </tr>
         }

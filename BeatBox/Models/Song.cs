@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace BeatBox.Models
 {
@@ -15,7 +14,7 @@ namespace BeatBox.Models
 
         public int? DurationSeconds { get; set; }
 
-        public int PlaylistId { get; set; }
+        public int? PlaylistId { get; set; }
 
         public Playlist? Playlist { get; set; }
     }

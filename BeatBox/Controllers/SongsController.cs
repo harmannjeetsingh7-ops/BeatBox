@@ -1,10 +1,11 @@
-
 using BeatBox.Data;
 using BeatBox.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize]
 public class SongsController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -15,6 +16,7 @@ public class SongsController : Controller
     }
 
     // GET: Songs
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
         var songs = await _context.Songs
@@ -25,6 +27,7 @@ public class SongsController : Controller
     }
 
     // GET: Songs/Details/5
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
