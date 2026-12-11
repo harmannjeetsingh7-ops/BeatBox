@@ -26,7 +26,7 @@ BeatBox is a music playlist management website developed using ASP.NET Core MVC 
 
 ## Google Authentication
 
-Google authentication credentials are stored locally using ASP.NET Core User Secrets for security. The configuration keys are included in appsettings.json.
+Google authentication credentials are stored locally using ASP.NET Core User Secrets for security.
 
 ## Author
 
